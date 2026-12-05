@@ -6,8 +6,10 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         const href = this.getAttribute('href');
         if (href !== '#' && document.querySelector(href)) {
             e.preventDefault();
+            // Collapse the mobile menu first so the page doesn't shift mid-scroll
+            document.getElementById('nav-links')?.classList.remove('open');
             document.querySelector(href).scrollIntoView({
-                behavior: 'smooth',
+                behavior: prefersReducedMotion ? 'auto' : 'smooth',
                 block: 'start'
             });
         }
@@ -45,27 +47,34 @@ const observer = new IntersectionObserver((entries) => {
     });
 }, observerOptions);
 
-// Observe all cards and sections
-document.querySelectorAll('.solution-card, .project-card, .feature, .tech-item').forEach(el => {
+// Observe all cards and sections (skipped for users who prefer reduced motion)
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!prefersReducedMotion) document.querySelectorAll('.solution-card, .project-card, .feature, .tech-item').forEach(el => {
     el.style.opacity = '0';
     el.style.transform = 'translateY(20px)';
     el.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
     observer.observe(el);
 });
 
-// Dark mode toggle detection
-if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-    document.documentElement.setAttribute('data-theme', 'dark');
+// Mobile menu toggle
+const navToggle = document.querySelector('.nav-toggle');
+const navLinks = document.getElementById('nav-links');
+if (navToggle && navLinks) {
+    navToggle.addEventListener('click', () => {
+        const open = navLinks.classList.toggle('open');
+        navToggle.setAttribute('aria-expanded', String(open));
+        navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.setAttribute('aria-label', 'Open menu');
+    }));
 }
 
-// Listen for changes in color scheme preference
-window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
-    if (e.matches) {
-        document.documentElement.setAttribute('data-theme', 'dark');
-    } else {
-        document.documentElement.removeAttribute('data-theme');
-    }
-});
+// Keep the footer copyright year current
+const yearEl = document.getElementById('copyright-year');
+if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 // Lightbox for example thumbnails
 const lightboxOverlay = document.getElementById('lightbox-overlay');
@@ -104,15 +113,3 @@ if (lightboxClose) {
 document.addEventListener('keydown', e => {
     if (e.key === 'Escape') closeLightbox();
 });
-
-// Analytics - Simple page tracking
-function trackPageView() {
-    if (typeof gtag !== 'undefined') {
-        gtag('event', 'page_view', {
-            'page_path': window.location.pathname,
-            'page_title': document.title
-        });
-    }
-}
-
-document.addEventListener('DOMContentLoaded', trackPageView);
