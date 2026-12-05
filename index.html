@@ -203,7 +203,6 @@
                         <span class="tag">Oncology Pharmacy</span>
                     </div>
                     <a href="https://dose-banding.up.railway.app/" target="_blank" rel="noopener" class="btn btn-primary project-cta">🚀 Try it live</a>
-                    <p class="demo-disclaimer">Demo for evaluation only &mdash; not for clinical use. Do not enter real patient information.</p>
                     <div class="example-thumbnail" data-full-src="assets/images/dose-banding-generator-example.png" tabindex="0" role="button" aria-label="View full-size example: dose band generation and tolerance validation">
                         <img loading="lazy" width="2652" height="1828" src="assets/images/dose-banding-generator-example.png" alt="Dose Banding Generator interface showing drug parameters for Epirubicin, generated dose bands, and a Band Preview table with variance and tolerance validation">
                         <span class="example-caption">🔍 Example dose band output &mdash; click to enlarge</span>
@@ -219,6 +218,60 @@
                         <span class="tag">Python</span>
                         <span class="tag">Streamlit</span>
                         <span class="tag">Oncology Pharmacy</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>Provincial Cancer Protocols &amp; Funding MCP Server</h3>
+                    <p>Brings the Drug Funding Navigator approach to other provincial protocols. An MCP server that
+                    indexes systemic therapy protocol summaries, benefit drug lists and monthly protocol updates, so
+                    AI assistants can look up a protocol, check a drug's funding status, find every protocol a drug
+                    appears in, and report recent changes &mdash; each answer cited back to its source document.</p>
+                    <div class="project-tags">
+                        <span class="tag">MCP</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">PostgreSQL / pgvector</span>
+                        <span class="tag">Oncology Pharmacy</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <span class="status-badge">In development</span>
+                    <h3>PowerPlan Studio</h3>
+                    <p>A web app for requesting, reviewing and releasing Oracle Health (Cerner) oncology PowerPlans.
+                    A user asks for a build, an AI assistant runs our rule-based PowerPlan generator in the background,
+                    and a pharmacist reviews every plan before the Cerner import file is released.</p>
+                    <ul class="features">
+                        <li>The AI operates and explains the generator but never writes a dose, time offset or lab threshold</li>
+                        <li>Site profiles hold each hospital's differences, so one build method serves many sites</li>
+                        <li>Compares new plans against a site's existing Cerner build and reports what changed</li>
+                        <li>Pharmacist QA sign-off and a full audit record before release</li>
+                    </ul>
+                    <div class="project-tags">
+                        <span class="tag">AI Assistant</span>
+                        <span class="tag">Django</span>
+                        <span class="tag">Oracle Health (Cerner)</span>
+                        <span class="tag">Oncology Pharmacy</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <span class="status-badge">In planning</span>
+                    <h3>CDA Review Studio</h3>
+                    <p>A clinical review platform for the AI-derived estimates we generate from CDA-AMC provisional
+                    funding algorithms. Clinical reviewers check each AI-derived estimate against the CDA source pages,
+                    then comment, agree and sign off, so only reviewed results feed the Drug Funding Navigator.</p>
+                    <ul class="features">
+                        <li>AI-derived estimates shown side by side with the CDA source documents</li>
+                        <li>Reviewer comments, rulings and sign-off kept as a traceable record</li>
+                        <li>Flags estimates for re-review when CDA publishes a new algorithm edition</li>
+                        <li>Built on the same review model as PowerPlan Studio</li>
+                    </ul>
+                    <div class="project-tags">
+                        <span class="tag">AI Output Review</span>
+                        <span class="tag">CDA-AMC</span>
+                        <span class="tag">Drug Funding</span>
+                        <span class="tag">Governance</span>
                     </div>
                 </div>
 
