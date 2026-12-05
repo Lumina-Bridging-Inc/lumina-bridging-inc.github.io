@@ -276,15 +276,24 @@
                 </div>
 
                 <div class="project-card">
-                    <h3>Health Canada Drug Product Database API &amp; MCP Server</h3>
-                    <p>A REST API and companion MCP server exposing Health Canada's Drug Product Database, enriched
-                    with drug shortage data, EMA information, and the Canadian Clinical Drug Data Set for AI assistants
-                    and applications alike.</p>
+                    <h3>Health Canada Drug Data API &amp; MCP Server</h3>
+                    <p>A REST API and MCP server that brings Health Canada's drug data together in one place, for AI
+                    assistants, spreadsheets and pharmacy systems alike. On top of the Drug Product Database it adds
+                    product monographs, Notice of Compliance approvals, drug shortages, EMA data, the Canadian Clinical
+                    Drug Data Set and licensed natural health products &mdash; and tracks what changes.</p>
+                    <ul class="features">
+                        <li>Product monographs broken into sections &mdash; indications, dosing, adverse reactions, interactions, warnings, storage &mdash; extracted by a locally hosted AI model and checked by automated QA gates</li>
+                        <li>Covers oncology, supportive care, immunosuppressants, antithrombotics and diabetes drugs</li>
+                        <li>Monograph change feed: flags Health Canada label revisions, with a word-by-word redline of what changed</li>
+                        <li>Weekly Notice of Compliance feed: new approvals, new or expanded indications, NOC/c and Priority Review decisions</li>
+                        <li>Formulary shortage-exposure check for up to 50,000 DINs, plus monthly DPD change reports</li>
+                    </ul>
                     <div class="project-tags">
                         <span class="tag">REST API</span>
                         <span class="tag">MCP</span>
-                        <span class="tag">Health Canada</span>
-                        <span class="tag">Drug Data</span>
+                        <span class="tag">Product Monographs</span>
+                        <span class="tag">NOC</span>
+                        <span class="tag">Drug Shortages</span>
                     </div>
                 </div>
             </div>
