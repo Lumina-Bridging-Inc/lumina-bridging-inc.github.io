@@ -362,7 +362,7 @@ section[id] {
     margin-bottom: var(--spacing-sm);
 }
 
-.solution-type {
+.solution-card .solution-type {
     display: inline-block;
     background-color: var(--primary-color);
     color: white;
@@ -484,7 +484,7 @@ section[id] {
    Features Section
    ============================================ */
 
-.features {
+section.features {
     padding: var(--spacing-2xl) 0;
     background-color: var(--bg-secondary);
 }
@@ -887,6 +887,31 @@ section[id] {
     .footer {
         display: none;
     }
+}
+
+/* Project status badge (In development / In planning) */
+.status-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    padding: 0.2rem 0.6rem;
+    margin-bottom: 0.75rem;
+    align-self: flex-start;
+}
+
+/* When a project card has a feature list, let the list (not the paragraph) absorb spare height */
+.project-card p:has(+ .features) {
+    flex-grow: 0;
+}
+
+.project-card .features {
+    flex-grow: 1;
+    margin-bottom: var(--spacing-md);
 }
 
 /* Clinical-use disclaimer under live demos */

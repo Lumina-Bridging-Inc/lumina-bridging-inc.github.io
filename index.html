@@ -236,6 +236,46 @@
                 </div>
 
                 <div class="project-card">
+                    <span class="status-badge">In development</span>
+                    <h3>PowerPlan Studio</h3>
+                    <p>A web app for requesting, reviewing and releasing Oracle Health (Cerner) oncology PowerPlans.
+                    A user asks for a build, an AI assistant runs our rule-based PowerPlan generator in the background,
+                    and a pharmacist reviews every plan before the Cerner import file is released.</p>
+                    <ul class="features">
+                        <li>The AI operates and explains the generator but never writes a dose, time offset or lab threshold</li>
+                        <li>Site profiles hold each hospital's differences, so one build method serves many sites</li>
+                        <li>Compares new plans against a site's existing Cerner build and reports what changed</li>
+                        <li>Pharmacist QA sign-off and a full audit record before release</li>
+                    </ul>
+                    <div class="project-tags">
+                        <span class="tag">AI Assistant</span>
+                        <span class="tag">Django</span>
+                        <span class="tag">Oracle Health (Cerner)</span>
+                        <span class="tag">Oncology Pharmacy</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <span class="status-badge">In planning</span>
+                    <h3>CDA Review Studio</h3>
+                    <p>A clinical review platform for CDA-AMC provisional funding algorithms. Reviewers read, comment,
+                    agree and rule on each algorithm beside its source pages, and the signed outcome flows back into
+                    the algorithm library behind the Drug Funding Navigator.</p>
+                    <ul class="features">
+                        <li>Side-by-side review of algorithms against the source documents</li>
+                        <li>Clinical rulings, comments and sign-off kept as a traceable record</li>
+                        <li>Highlights what changed between algorithm editions</li>
+                        <li>Built on the same review model as PowerPlan Studio</li>
+                    </ul>
+                    <div class="project-tags">
+                        <span class="tag">Clinical Review</span>
+                        <span class="tag">CDA-AMC</span>
+                        <span class="tag">Drug Funding</span>
+                        <span class="tag">Governance</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
                     <h3>Health Canada Drug Product Database API &amp; MCP Server</h3>
                     <p>A REST API and companion MCP server exposing Health Canada's Drug Product Database, enriched
                     with drug shortage data, EMA information, and the Canadian Clinical Drug Data Set for AI assistants
